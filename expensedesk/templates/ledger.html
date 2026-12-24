@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block body %}
+<h2>Ledger</h2>
+<table>
+  <tr><th>Entry</th><th>Claim</th><th>Amount</th><th>Paid at</th></tr>
+  {% for e in rows %}<tr><td>{{ e.id }}</td><td>{{ e.claim_id }}</td><td>{{ e.amount }}</td><td>{{ e.paid_at }}</td></tr>
+  {% else %}<tr><td colspan="4">No payments yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

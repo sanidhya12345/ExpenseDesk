@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<h2>Employees</h2>
+<table>
+  <tr><th>ID</th><th>Email</th><th>Grade</th><th>Suspended</th><th>Actions</th></tr>
+  {% for p in rows %}
+  <tr><td>{{ p.id }}</td><td>{{ p.email }}</td><td>{{ p.grade }}</td><td>{{ 'yes' if p.suspended else 'no' }}</td><td>
+    <form class="inline" method="post" action="{{ url_for('admin.set_grade', employee_id=p.id) }}">
+      <select name="grade">{% for g in grades %}<option value="{{ g }}" {% if g == p.grade %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
+      <button>Set grade</button></form>
+    <form class="inline" method="post" action="{{ url_for('admin.suspend', employee_id=p.id) }}"><button>Suspend</button></form>
+  </td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

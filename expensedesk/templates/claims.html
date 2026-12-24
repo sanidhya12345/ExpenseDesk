@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<h2>My claims</h2>
+<form method="post" action="{{ url_for('claims.new_claim') }}">
+  <input name="amount" type="number" step="0.01" placeholder="Amount (max 5000)" required>
+  <button>New claim</button>
+</form>
+<table>
+  <tr><th>ID</th><th>Amount</th><th>Status</th><th></th></tr>
+  {% for c in rows %}
+  <tr><td>{{ c.id }}</td><td>{{ c.amount }}</td><td>{{ c.status }}</td>
+      <td><a href="{{ url_for('claims.view_claim', claim_id=c.id) }}">Open</a></td></tr>
+  {% else %}<tr><td colspan="4">No claims yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

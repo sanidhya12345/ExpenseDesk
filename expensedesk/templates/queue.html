@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block body %}
+<h2>Claims awaiting approval</h2>
+<table>
+  <tr><th>ID</th><th>Employee</th><th>Amount</th><th>Actions</th></tr>
+  {% for c in rows %}
+  <tr><td>{{ c.id }}</td><td>{{ c.employee_id }}</td><td>{{ c.amount }}</td><td>
+    <form class="inline" method="post" action="{{ url_for('approvals.approve', claim_id=c.id) }}"><button>Approve</button></form>
+    <form class="inline" method="post" action="{{ url_for('approvals.reject', claim_id=c.id) }}">
+      <input name="reason" placeholder="Reason" required><button>Reject</button></form>
+  </td></tr>
+  {% else %}<tr><td colspan="4">Nothing to review.</td></tr>{% endfor %}
+</table>
+{% endblock %}

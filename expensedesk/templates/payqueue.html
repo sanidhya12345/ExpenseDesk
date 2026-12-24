@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<h2>Approved claims to pay</h2>
+<table>
+  <tr><th>ID</th><th>Amount</th><th></th></tr>
+  {% for c in rows %}
+  <tr><td>{{ c.id }}</td><td>{{ c.amount }}</td>
+      <td><form class="inline" method="post" action="{{ url_for('finance.pay', claim_id=c.id) }}"><button>Mark paid</button></form></td></tr>
+  {% else %}<tr><td colspan="3">Nothing to pay.</td></tr>{% endfor %}
+</table>
+{% endblock %}

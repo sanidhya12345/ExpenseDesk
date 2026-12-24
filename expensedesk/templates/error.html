@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block body %}
+<h2>Request rejected ({{ status }})</h2>
+<div class="error">{{ message }}</div>
+<p><a href="javascript:history.back()">Go back</a></p>
+{% endblock %}

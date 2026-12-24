@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block body %}
+<h2>Claim #{{ claim.id }}</h2>
+<p>Amount: <strong>{{ claim.amount }}</strong> &nbsp; Status: <strong>{{ claim.status }}</strong></p>
+<h3>Receipts</h3>
+<ul>{% for r in receipts %}<li>{{ r.stored_name }}</li>{% else %}<li>None attached.</li>{% endfor %}</ul>
+{% if claim.employee_id == current_user.id and claim.status == 'draft' %}
+<form method="post" action="{{ url_for('claims.add_receipt', claim_id=claim.id) }}" enctype="multipart/form-data">
+  <input type="file" name="f" required> <button>Attach receipt</button>
+</form>
+<form method="post" action="{{ url_for('claims.submit', claim_id=claim.id) }}"><button>Submit for approval</button></form>
+{% endif %}
+<p><a href="{{ url_for('claims.mine') }}">Back to my claims</a></p>
+{% endblock %}

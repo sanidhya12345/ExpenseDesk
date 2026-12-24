@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ExpenseDesk</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f5f6f8;color:#222}
+    nav{background:#1f3a5f;color:#fff;padding:10px 20px;display:flex;gap:16px;align-items:center}
+    nav a{color:#fff;text-decoration:none} nav form{margin:0 0 0 auto}
+    main{max-width:900px;margin:20px auto;background:#fff;padding:20px 28px;border-radius:6px}
+    table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}
+    .flash{background:#e8f3e8;border:1px solid #9c9;padding:8px;margin:8px 0}
+    .error{background:#fdeaea;border:1px solid #d99;padding:8px;margin:8px 0}
+    input,select,button{padding:5px 8px;margin:2px} form.inline{display:inline}
+  </style>
+</head>
+<body>
+<nav>
+  <strong>ExpenseDesk</strong>
+  {% if current_user.is_authenticated %}
+    <a href="{{ url_for('claims.mine') }}">My claims</a>
+    {% if current_user.grade == 'manager' %}<a href="{{ url_for('approvals.queue') }}">Approvals</a>{% endif %}
+    {% if current_user.grade == 'finance' %}<a href="{{ url_for('finance.pay_queue') }}">Payments</a>{% endif %}
+    <a href="{{ url_for('finance.ledger') }}">Ledger</a>
+    {% if current_user.grade == 'admin' %}<a href="{{ url_for('admin.employees') }}">Employees</a><a href="{{ url_for('admin.journal_view') }}">Journal</a>{% endif %}
+    <form method="post" action="{{ url_for('auth.logout') }}"><span>{{ current_user.email }} ({{ current_user.grade }})</span> <button>Sign out</button></form>
+  {% else %}
+    <a href="{{ url_for('auth.login') }}">Sign in</a><a href="{{ url_for('auth.register') }}">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>
